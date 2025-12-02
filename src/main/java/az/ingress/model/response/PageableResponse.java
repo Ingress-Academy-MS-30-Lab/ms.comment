@@ -12,7 +12,7 @@ import java.util.List;
 @NoArgsConstructor
 @Builder
 public class PageableResponse<T> {
-    List<T> content;
+    private List<T> content;
     private int totalPages;
     private long totalElements;
     private boolean hasNext;

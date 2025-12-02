@@ -15,7 +15,7 @@ public class CommentResponse {
     private Long id;
     private Long productId;
     private Long userId;
-    private String comment;
+    private String content;
     private LocalDateTime updatedAt;
     private LocalDateTime createdAt;
 }

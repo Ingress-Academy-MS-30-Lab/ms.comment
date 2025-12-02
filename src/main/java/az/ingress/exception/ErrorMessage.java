@@ -7,7 +7,9 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public enum ErrorMessage {
     UNEXPECTED_ERROR("Unexpected error occurred"),
-    COMMENT_NOT_FOUND("Comment not found"),;
+    COMMENT_NOT_FOUND("Comment not found"),
+    CLIENT_ERROR("Error from client");
+
 
     private final String value;
 }

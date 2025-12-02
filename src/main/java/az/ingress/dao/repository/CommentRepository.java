@@ -7,9 +7,11 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.repository.PagingAndSortingRepository;
 
+import java.util.Optional;
+
 public interface CommentRepository extends PagingAndSortingRepository<CommentEntity, Long> {
 
     Page<CommentEntity> findByProductId(Long productId, Pageable pageable);
 
-    long countByProductId(Long productId);
+    Optional<CommentEntity> findByIdAndUserId(Long id, Long userId);
 }

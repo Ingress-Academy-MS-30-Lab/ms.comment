@@ -14,8 +14,11 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+
+import javax.validation.Valid;
 
 import static az.ingress.model.constants.HeaderConstants.USER_ID;
 import static org.springframework.http.HttpStatus.CREATED;
@@ -31,7 +34,7 @@ public class CommentController {
     @PostMapping
     @ResponseStatus(CREATED)
     public void createComment(@RequestHeader(USER_ID) Long userId,
-                              @RequestBody CommentRequest commentRequest) {
+                              @RequestBody @Valid CommentRequest commentRequest) {
         commentService.createComment(userId, commentRequest);
     }
 
@@ -50,14 +53,9 @@ public class CommentController {
         commentService.deleteComment(id, userId);
     }
 
-    @GetMapping("/{productId}")
-    public PageableResponse<CommentResponse> getComments(@PathVariable Long productId,
+    @GetMapping
+    public PageableResponse<CommentResponse> getComments(@RequestParam Long productId,
                                                          PageCriteria pageCriteria) {
         return commentService.getComments(productId, pageCriteria);
-    }
-
-    @GetMapping("/{productId}/comments-count")
-    public long getCommentCount(@PathVariable Long productId) {
-        return commentService.getCommentCount(productId);
     }
 }

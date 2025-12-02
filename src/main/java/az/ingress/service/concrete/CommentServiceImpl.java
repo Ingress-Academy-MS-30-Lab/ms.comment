@@ -1,6 +1,7 @@
 package az.ingress.service.concrete;
 
-import az.ingress.aop.Log;
+import az.ingress.annotation.Log;
+import az.ingress.client.ProductClient;
 import az.ingress.dao.entity.CommentEntity;
 import az.ingress.dao.repository.CommentRepository;
 import az.ingress.exception.NotFoundException;
@@ -24,28 +25,28 @@ import static az.ingress.mapper.PageableMapper.PAGEABLE_MAPPER;
 public class CommentServiceImpl implements CommentService {
 
     private final CommentRepository commentRepository;
+    private final ProductClient productClient;
 
     @Override
     public void createComment(Long userId, CommentRequest commentRequest) {
-        commentRepository.save(COMMENT_MAPPER.toEntity(userId, commentRequest));
+        var checkProductIfExist = productClient.validateProduct(commentRequest.getProductId());
+        if (checkProductIfExist) {
+            commentRepository.save(COMMENT_MAPPER.toEntity(userId, commentRequest));
+        }
     }
 
     @Override
     public void updateComment(Long id, Long userId, CommentRequest commentRequest) {
-        var comment = fetchCommentIfExist(id);
-        if (comment.getUserId().equals(userId)) {
-            COMMENT_MAPPER.updateEntity(comment, commentRequest);
-            commentRepository.save(comment);
-        }
+        var comment = fetchCommentIfExist(id, userId);
+        COMMENT_MAPPER.updateEntity(comment, commentRequest);
+        commentRepository.save(comment);
     }
 
     @Override
     public void deleteComment(Long id, Long userId) {
-        var comment = fetchCommentIfExist(id);
-        if (Objects.equals(comment.getUserId(), userId)) {
-            COMMENT_MAPPER.deleteEntity(comment);
-            commentRepository.save(comment);
-        }
+        var comment = fetchCommentIfExist(id, userId);
+        COMMENT_MAPPER.updateStatus(comment);
+        commentRepository.save(comment);
     }
 
     @Override
@@ -54,13 +55,8 @@ public class CommentServiceImpl implements CommentService {
         return PAGEABLE_MAPPER.toPageableResponse(comments, COMMENT_MAPPER::toResponse);
     }
 
-    @Override
-    public long getCommentCount(Long productId) {
-        return commentRepository.countByProductId(productId);
-    }
-
-    private CommentEntity fetchCommentIfExist(Long id) {
-        return commentRepository.findById(id).
+    private CommentEntity fetchCommentIfExist(Long id, Long userId) {
+        return commentRepository.findByIdAndUserId(id, userId).
                 orElseThrow(() -> new NotFoundException(COMMENT_NOT_FOUND.getValue()));
     }
 }

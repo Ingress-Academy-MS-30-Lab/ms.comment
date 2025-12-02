@@ -14,6 +14,4 @@ public interface CommentService {
     void deleteComment(Long id, Long userId);
 
     PageableResponse<CommentResponse> getComments(Long productId, PageCriteria pageCriteria);
-
-    long getCommentCount(Long productId);
 }

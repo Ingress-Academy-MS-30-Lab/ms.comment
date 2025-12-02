@@ -15,16 +15,16 @@ public enum CommentMapper {
         return CommentEntity.builder()
                 .userId(userId)
                 .productId(commentRequest.getProductId())
-                .comment(commentRequest.getComment())
+                .content(commentRequest.getContent())
                 .status(ACTIVE)
                 .build();
     }
 
     public void updateEntity(CommentEntity commentEntity, CommentRequest commentRequest) {
-        commentEntity.setComment(commentRequest.getComment());
+        commentEntity.setContent(commentRequest.getContent());
     }
 
-    public void deleteEntity(CommentEntity commentEntity) {
+    public void updateStatus(CommentEntity commentEntity) {
         commentEntity.setStatus(DELETED);
     }
 
@@ -33,7 +33,7 @@ public enum CommentMapper {
                 .id(commentEntity.getId())
                 .userId(commentEntity.getUserId())
                 .productId(commentEntity.getProductId())
-                .comment(commentEntity.getComment())
+                .content(commentEntity.getContent())
                 .updatedAt(commentEntity.getUpdatedAt())
                 .createdAt(commentEntity.getCreatedAt())
                 .build();

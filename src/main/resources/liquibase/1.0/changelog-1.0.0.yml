@@ -24,7 +24,7 @@ databaseChangeLog:
                   constraints:
                     nullable: false
               - column:
-                  name: comment
+                  name: content
                   type: VARCHAR(256)
                   constraints:
                     nullable: false

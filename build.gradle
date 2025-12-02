@@ -38,6 +38,12 @@ dependencies {
     //aop
     implementation 'org.springframework.boot:spring-boot-starter-aop'
 
+    //validation
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    //feign-client
+    implementation "org.springframework.cloud:spring-cloud-starter-openfeign"
+
     //swagger
     implementation "org.springdoc:springdoc-openapi-ui:$openApiVersion"
 
@@ -46,6 +52,11 @@ dependencies {
     testImplementation "io.github.benas:random-beans:$randomBeansVersion"
     testImplementation "org.spockframework:spock-spring:$spockSpringVersion"
     testImplementation "org.springframework.boot:spring-boot-starter-test"
+}
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
+    }
 }
 
 test {
