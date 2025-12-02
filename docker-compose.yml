@@ -1,0 +1,11 @@
+services:
+  postgres:
+    image: postgres:latest
+    container_name: comment_db
+    restart: always
+    environment:
+      POSTGRES_DB: comment
+      POSTGRES_USER: comment
+      POSTGRES_PASSWORD: comment
+    ports:
+      - "5432:5432"

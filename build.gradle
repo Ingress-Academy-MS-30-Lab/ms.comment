@@ -26,6 +26,24 @@ dependencies {
     compileOnly "org.projectlombok:lombok"
     annotationProcessor "org.projectlombok:lombok"
 
+    //postgresql
+    runtimeOnly 'org.postgresql:postgresql'
+
+    //spring data jpa
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    //liquibase
+    implementation 'org.liquibase:liquibase-core'
+
+    //aop
+    implementation 'org.springframework.boot:spring-boot-starter-aop'
+
+    //validation
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    //feign-client
+    implementation "org.springframework.cloud:spring-cloud-starter-openfeign"
+
     //swagger
     implementation "org.springdoc:springdoc-openapi-ui:$openApiVersion"
 
@@ -34,6 +52,11 @@ dependencies {
     testImplementation "io.github.benas:random-beans:$randomBeansVersion"
     testImplementation "org.spockframework:spock-spring:$spockSpringVersion"
     testImplementation "org.springframework.boot:spring-boot-starter-test"
+}
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
+    }
 }
 
 test {

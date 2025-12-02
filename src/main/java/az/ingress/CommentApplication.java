@@ -1,13 +1,15 @@
 package az.ingress;
 
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.openfeign.EnableFeignClients;
 
 import static org.springframework.boot.SpringApplication.run;
 
 @SpringBootApplication
-public class ChangeMyNameApplication {
+@EnableFeignClients
+public class CommentApplication {
 
     public static void main(String[] args) {
-        run(ChangeMyNameApplication.class, args);
+        run(CommentApplication.class, args);
     }
 }
